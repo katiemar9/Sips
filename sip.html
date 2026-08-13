@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>SIP</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SIP">
+<meta name="theme-color" content="#0f0f11">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root{
+  --ink:#0f0f11;
+  --ink-soft:#1a1817;
+  --card:#211e1c;
+  --card-top:#2b2724;
+  --bone:#eeeae0;
+  --muted:#9a9086;
+  --brass:#cba05a;
+  --clay:#bd6149;
+  --sage:#8c9970;
+  --line:rgba(238,234,224,.12);
+  --serif: ui-serif, "New York", "Iowan Old Style", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;margin:0;padding:0;}
+body{
+  background:var(--ink);color:var(--bone);font-family:var(--sans);
+  overflow:hidden;position:fixed;inset:0;overscroll-behavior:none;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;width:520px;height:520px;left:-190px;top:-280px;
+  background:radial-gradient(circle, rgba(203,160,90,.16), transparent 65%);pointer-events:none;}
+body::after{content:"";position:fixed;width:480px;height:480px;right:-180px;bottom:-220px;
+  background:radial-gradient(circle, rgba(189,97,73,.14), transparent 65%);pointer-events:none;}
+.app{position:relative;display:flex;flex-direction:column;height:100%;
+  padding-top:max(14px, env(safe-area-inset-top));}
+
+header{display:flex;align-items:flex-start;justify-content:space-between;padding:12px 22px 16px;flex:0 0 auto;}
+.wordmark{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.34em;line-height:1;margin:0 0 5px;}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0;}
+.head-actions{display:flex;gap:9px;flex:0 0 auto;}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(238,234,224,.06);color:var(--bone);display:grid;place-items:center;padding:0;}
+.icon-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;}
+
+.deck{flex:1 1 auto;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;min-height:0;}
+.deck::-webkit-scrollbar{display:none;}
+.slide{flex:0 0 100%;scroll-snap-align:center;padding:2px 20px 14px;display:flex;}
+.card{flex:1 1 auto;display:flex;flex-direction:column;border-radius:30px;
+  border:1px solid rgba(238,234,224,.10);
+  background:radial-gradient(120% 70% at 50% 0%, var(--card-glow, rgba(203,160,90,.16)), transparent 62%),
+             linear-gradient(140deg, var(--card-top), var(--card));
+  box-shadow:0 18px 34px rgba(0,0,0,.55);padding:24px 24px 22px;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.card::-webkit-scrollbar{display:none;}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
+.ill{width:100%;max-height:min(30vh,210px);height:190px;margin:14px 0 16px;flex:0 0 auto;}
+.name{font-family:var(--serif);font-size:clamp(26px,7.6vw,34px);font-weight:400;line-height:1.05;margin:0;}
+.tagline{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--muted);margin:6px 0 0;}
+.rule{height:1px;background:var(--line);margin:17px 0;flex:0 0 auto;}
+.ing{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+.ing li{display:flex;align-items:baseline;gap:10px;font-size:15px;color:rgba(238,234,224,.93);}
+.dot{width:4px;height:4px;border-radius:50%;flex:0 0 auto;background:var(--accent,var(--brass));transform:translateY(-2px);}
+.method{font-size:14.5px;line-height:1.55;color:rgba(238,234,224,.68);margin:7px 0 0;}
+.card-foot{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.edit{background:none;border:1px solid var(--line);border-radius:999px;color:var(--muted);
+  font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:7px 13px;}
+
+.dots{display:flex;gap:6px;justify-content:center;align-items:center;height:22px;flex:0 0 auto;
+  padding-bottom:max(10px, env(safe-area-inset-bottom));}
+.dots i{display:block;width:6px;height:6px;border-radius:3px;background:rgba(238,234,224,.22);
+  transition:width .3s cubic-bezier(.2,.8,.2,1), background .3s;}
+.dots i.on{width:20px;background:var(--brass);}
+
+.empty{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;padding:0 40px;text-align:center;}
+.empty h2{font-family:var(--serif);font-weight:400;font-size:22px;margin:0;}
+.empty p{color:var(--muted);font-size:14px;margin:0;}
+.btn-brass{margin-top:8px;border:0;border-radius:999px;background:var(--brass);color:#191713;
+  font-family:var(--sans);font-size:13px;font-weight:600;padding:11px 20px;}
+.btn-brass.wide{width:100%;padding:15px;font-size:15px;margin-top:22px;}
+.btn-ghost{width:100%;border:1px solid var(--line);border-radius:999px;background:none;
+  color:var(--muted);font-family:var(--sans);font-size:13px;font-weight:600;padding:13px;margin-top:10px;
+  display:block;text-align:center;}
+.btn-ghost.danger{color:#c26a63;border-color:rgba(194,106,99,.3);}
+
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:9;}
+.scrim.on{opacity:1;pointer-events:auto;}
+.sheet{position:fixed;left:0;right:0;bottom:0;height:90%;z-index:10;background:var(--ink-soft);
+  border-radius:26px 26px 0 0;border-top:1px solid var(--line);transform:translateY(101%);
+  transition:transform .34s cubic-bezier(.3,.9,.3,1);display:flex;flex-direction:column;padding-top:8px;}
+.sheet.on{transform:translateY(0);}
+.grabber{width:38px;height:5px;border-radius:3px;background:rgba(238,234,224,.22);margin:6px auto 4px;flex:0 0 auto;}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:10px 22px 0;flex:0 0 auto;}
+.sheet-head h2{font-family:var(--serif);font-weight:400;font-size:23px;margin:0;}
+.close{width:34px;height:34px;border-radius:50%;border:0;background:rgba(238,234,224,.07);
+  color:var(--muted);display:grid;place-items:center;font-size:15px;padding:0;}
+
+.search{display:flex;align-items:center;gap:10px;margin:16px 22px 0;padding:12px 16px;border-radius:999px;
+  background:rgba(238,234,224,.06);border:1px solid var(--line);flex:0 0 auto;}
+.search svg{width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;flex:0 0 auto;}
+.search input{flex:1 1 auto;background:none;border:0;outline:none;color:var(--bone);
+  font-family:var(--sans);font-size:16px;min-width:0;}
+.search input::placeholder{color:var(--muted);}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 22px 2px;flex:0 0 auto;scrollbar-width:none;}
+.chips::-webkit-scrollbar{display:none;}
+.chips.inline{padding:0;flex-wrap:wrap;overflow:visible;gap:7px;}
+.chip{flex:0 0 auto;border-radius:999px;border:1px solid var(--line);background:rgba(238,234,224,.06);
+  color:rgba(238,234,224,.78);font-family:var(--sans);font-size:12.5px;font-weight:600;
+  letter-spacing:.04em;padding:9px 15px;}
+.chip.on{background:var(--brass);border-color:transparent;color:#191713;}
+
+.results{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:8px;
+  padding-bottom:max(20px, env(safe-area-inset-bottom));}
+.row{display:flex;align-items:center;gap:15px;width:100%;padding:13px 22px;background:none;border:0;
+  border-bottom:1px solid rgba(238,234,224,.08);text-align:left;color:var(--bone);font-family:var(--sans);}
+.row .ill{width:50px;height:50px;margin:0;flex:0 0 auto;}
+.row-name{font-family:var(--serif);font-size:17px;}
+.row-spirit{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-top:3px;display:block;}
+.row .arrow{margin-left:auto;color:var(--muted);font-size:13px;}
+.mine{color:var(--brass);font-size:9px;letter-spacing:.16em;}
+.no-results{padding:34px 22px;color:var(--muted);font-size:14px;}
+.no-results strong{display:block;font-family:var(--serif);font-weight:400;font-size:16px;color:var(--bone);margin-bottom:5px;}
+.backup{padding:22px;border-top:1px solid rgba(238,234,224,.08);margin-top:6px;}
+.backup p{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 12px;}
+
+/* form */
+.form-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 22px;
+  padding-bottom:max(30px, env(safe-area-inset-bottom));}
+.preview{height:150px;display:grid;place-items:center;margin:6px 0 4px;}
+.preview .ill{height:150px;width:150px;margin:0;}
+.fl{display:block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);margin:20px 0 8px;}
+.fl span{letter-spacing:.06em;text-transform:none;opacity:.7;font-weight:400;}
+.fi{width:100%;background:rgba(238,234,224,.06);border:1px solid var(--line);border-radius:14px;
+  color:var(--bone);font-family:var(--sans);font-size:16px;padding:13px 15px;outline:none;
+  -webkit-appearance:none;appearance:none;}
+.fi::placeholder{color:rgba(154,144,134,.7);}
+textarea.fi{line-height:1.5;resize:none;}
+select.fi{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
+  linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 21px, calc(100% - 13px) 21px;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;}
+.two{display:flex;gap:10px;}
+.two>div{flex:1 1 0;min-width:0;}
+.picker{display:flex;gap:8px;}
+.gbtn{flex:1 1 0;aspect-ratio:1;border-radius:16px;border:1px solid var(--line);
+  background:rgba(238,234,224,.04);padding:4px;display:grid;place-items:center;}
+.gbtn.on{border-color:var(--brass);background:rgba(203,160,90,.12);}
+.gbtn svg{width:100%;height:100%;margin:0;}
+.swatches{display:flex;gap:10px;}
+.sw{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:2px solid transparent;padding:0;}
+.sw.on{border-color:var(--bone);}
+.err{color:#c26a63;font-size:13px;margin:14px 0 0;min-height:1px;}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;scroll-behavior:auto !important;}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <div>
+      <h1 class="wordmark">SIP</h1>
+      <p class="eyebrow" id="subtitle">8 cards</p>
+    </div>
+    <div class="head-actions">
+      <button class="icon-btn" id="openForm" aria-label="Add a recipe">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="icon-btn" id="openSheet" aria-label="Search and filter">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="deck" id="deck"></div>
+  <div class="dots" id="dots"></div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<section class="sheet" id="sheet" aria-label="Browse cocktails">
+  <div class="grabber"></div>
+  <div class="sheet-head">
+    <h2>The shelf</h2>
+    <button class="close" id="closeSheet" aria-label="Close">&#10005;</button>
+  </div>
+  <div class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search by name or ingredient" autocomplete="off" autocorrect="off" spellcheck="false">
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="results" id="results"></div>
+</section>
+
+<section class="sheet" id="formSheet" aria-label="Add a recipe">
+  <div class="grabber"></div>
+  <div class="sheet-head">
+    <h2 id="formTitle">New recipe</h2>
+    <button class="close" id="closeForm" aria-label="Close">&#10005;</button>
+  </div>
+  <div class="form-body">
+    <div class="preview" id="preview"></div>
+
+    <label class="fl" for="fName">Name</label>
+    <input class="fi" id="fName" placeholder="Tommy's Margarita" autocomplete="off">
+
+    <label class="fl" for="fTag">One line description <span>optional</span></label>
+    <input class="fi" id="fTag" placeholder="Agave forward, no orange" autocomplete="off">
+
+    <div class="two">
+      <div>
+        <label class="fl" for="fSpirit">Base spirit</label>
+        <select class="fi" id="fSpirit"></select>
+      </div>
+      <div>
+        <label class="fl" for="fBuild">Made by</label>
+        <select class="fi" id="fBuild"></select>
+      </div>
+    </div>
+
+    <label class="fl">Glass</label>
+    <div class="picker" id="fGlass"></div>
+
+    <label class="fl">Garnish</label>
+    <div class="chips inline" id="fGarnish"></div>
+
+    <label class="fl">Colour</label>
+    <div class="swatches" id="fColor"></div>
+
+    <label class="fl" for="fIng">Ingredients <span>one per line</span></label>
+    <textarea class="fi" id="fIng" rows="5" placeholder="2 oz blanco tequila&#10;1 oz lime juice&#10;1/2 oz agave"></textarea>
+
+    <label class="fl" for="fMethod">Method</label>
+    <textarea class="fi" id="fMethod" rows="4" placeholder="Shake with ice, strain into a chilled glass."></textarea>
+
+    <p class="err" id="fErr"></p>
+    <button class="btn-brass wide" id="saveRecipe">Save recipe</button>
+    <button class="btn-ghost danger" id="deleteRecipe" style="display:none">Delete this recipe</button>
+  </div>
+</section>
+
+<script>
+/* ---------------- built in recipes ---------------- */
+const BUILT_IN = [
+  { id:"b1", name:"Old Fashioned", tagline:"The original. Sugar, bitters, spirit, ice.", spirit:"Bourbon",
+    ingredients:["2 oz bourbon","1 tsp demerara syrup","2 dashes Angostura","1 dash orange bitters"],
+    method:"Stir with ice until cold and lightly diluted. Strain over one large cube. Express the orange peel over the surface and drop it in.",
+    glass:"rocks", garnish:"orangeTwist", liquid:"#9e5724", accent:"#cba05a", build:"Stirred" },
+  { id:"b2", name:"Negroni", tagline:"Equal parts, bitter and unbothered.", spirit:"Gin",
+    ingredients:["1 oz gin","1 oz Campari","1 oz sweet vermouth"],
+    method:"Stir all three with ice for about twenty seconds. Strain over a large cube. Finish with a wide orange peel.",
+    glass:"rocks", garnish:"orangeTwist", liquid:"#b82922", accent:"#bd6149", build:"Stirred" },
+  { id:"b3", name:"Margarita", tagline:"Bright, saline, gone in four sips.", spirit:"Tequila",
+    ingredients:["2 oz blanco tequila","1 oz lime juice","3/4 oz Cointreau","1/4 oz agave"],
+    method:"Shake hard with ice for ten seconds. Strain into a chilled coupe with a half salt rim. Float a lime wheel.",
+    glass:"coupe", garnish:"limeWheel", liquid:"#d4c985", accent:"#8c9970", build:"Shaken" },
+  { id:"b4", name:"Espresso Martini", tagline:"Awake and elegant at the same time.", spirit:"Vodka",
+    ingredients:["1 1/2 oz vodka","1 oz fresh espresso","1/2 oz coffee liqueur","1/4 oz simple syrup"],
+    method:"Shake very hard with ice so the crema builds. Double strain into a chilled glass. Land three beans on the foam.",
+    glass:"martini", garnish:"coffeeBeans", liquid:"#4d2e1f", accent:"#8a6144", build:"Shaken" },
+  { id:"b5", name:"French 75", tagline:"A lemon drop wearing black tie.", spirit:"Gin",
+    ingredients:["1 oz gin","1/2 oz lemon juice","1/2 oz simple syrup","3 oz Champagne"],
+    method:"Shake the first three with ice. Strain into a chilled flute, then top slowly with Champagne. Lemon twist over the top.",
+    glass:"flute", garnish:"lemonTwist", liquid:"#e0cd80", accent:"#cba05a", build:"Shaken" },
+  { id:"b6", name:"Daiquiri", tagline:"Three ingredients, nowhere to hide.", spirit:"Rum",
+    ingredients:["2 oz white rum","1 oz lime juice","3/4 oz simple syrup"],
+    method:"Shake hard with plenty of ice. Double strain into a chilled coupe. Serve immediately.",
+    glass:"coupe", garnish:"limeWheel", liquid:"#dbd8b8", accent:"#8c9970", build:"Shaken" },
+  { id:"b7", name:"Whiskey Sour", tagline:"Silk texture, sharp finish.", spirit:"Bourbon",
+    ingredients:["2 oz bourbon","3/4 oz lemon juice","1/2 oz simple syrup","1 egg white"],
+    method:"Dry shake without ice to build foam, then shake again with ice. Strain over fresh ice. Bitters across the foam.",
+    glass:"rocks", garnish:"cherry", liquid:"#cc8c3d", accent:"#784b61", build:"Shaken" },
+  { id:"b8", name:"Paloma", tagline:"The one Mexico actually drinks.", spirit:"Tequila",
+    ingredients:["2 oz blanco tequila","1/2 oz lime juice","Pinch of salt","Grapefruit soda to top"],
+    method:"Build over ice in a tall glass. Add tequila, lime and salt, stir once, then top with grapefruit soda.",
+    glass:"highball", garnish:"grapefruitWheel", liquid:"#d97370", accent:"#d47e78", build:"Built" }
+];
+
+const SPIRIT_OPTIONS = ["Gin","Tequila","Bourbon","Rye","Scotch","Rum","Vodka","Mezcal","Brandy","Aperitivo","Other"];
+const BUILD_OPTIONS = ["Shaken","Stirred","Built","Blended","Thrown"];
+const COLORS = [
+  { name:"Amber",   liquid:"#9e5724", accent:"#cba05a" },
+  { name:"Ruby",    liquid:"#b82922", accent:"#bd6149" },
+  { name:"Citrus",  liquid:"#d4c985", accent:"#8c9970" },
+  { name:"Verdant", liquid:"#7d9464", accent:"#8c9970" },
+  { name:"Cocoa",   liquid:"#4d2e1f", accent:"#8a6144" },
+  { name:"Rose",    liquid:"#d97370", accent:"#d47e78" }
+];
+const GARNISH_OPTIONS = [
+  { v:"none", label:"None" },
+  { v:"limeWheel", label:"Lime" },
+  { v:"grapefruitWheel", label:"Grapefruit" },
+  { v:"orangeTwist", label:"Orange twist" },
+  { v:"lemonTwist", label:"Lemon twist" },
+  { v:"coffeeBeans", label:"Coffee beans" },
+  { v:"cherry", label:"Cherry" }
+];
+
+/* ---------------- storage ---------------- */
+const KEY = "sip.recipes.v1";
+let mine = [];
+function loadMine(){
+  try { mine = JSON.parse(localStorage.getItem(KEY) || "[]"); }
+  catch(e){ mine = []; }
+  if (!Array.isArray(mine)) mine = [];
+}
+function saveMine(){
+  try { localStorage.setItem(KEY, JSON.stringify(mine)); return true; }
+  catch(e){ return false; }
+}
+function allDrinks(){ return BUILT_IN.concat(mine); }
+
+/* ---------------- glass geometry ---------------- */
+const GLASS = {
+  rocks:    { d:"M24.5 34 L29.5 85.5 L70.5 85.5 L75.5 34 Z", fill:55, stem:null, ice:1, anchor:[79,34], label:"rocks" },
+  highball: { d:"M34.5 13 L36.5 88.5 L63.5 88.5 L65.5 13 Z", fill:30, stem:null, ice:2, anchor:[70,15], label:"highball" },
+  coupe:    { d:"M16 30 L84 30 Q50 88 16 30 Z",              fill:38, stem:56,  ice:0, anchor:[83,29], label:"coupe" },
+  martini:  { d:"M14 28 L86 28 L50 62 Z",                    fill:34, stem:60,  ice:0, anchor:[85,27], label:"martini" },
+  flute:    { d:"M37.5 15 L62.5 15 C62.5 42 58.5 50 55.5 57.5 L44.5 57.5 C41.5 50 37.5 42 37.5 15 Z", fill:26, stem:56, ice:0, anchor:[68,17], label:"flute" }
+};
+const GARNISH_SIZE = { limeWheel:19, grapefruitWheel:19, orangeTwist:22, lemonTwist:18, coffeeBeans:34, cherry:26 };
+
+function wheel(flesh){
+  let spokes = "";
+  for (let i=0;i<8;i++){
+    spokes += `<rect x="47" y="18" width="6" height="28" rx="3" fill="var(--bone)" fill-opacity=".3" transform="rotate(${i*45} 50 50)"/>`;
+  }
+  return `<circle cx="50" cy="50" r="45" fill="${flesh}" fill-opacity=".9"/>${spokes}
+          <circle cx="50" cy="50" r="40.5" fill="none" stroke="var(--bone)" stroke-opacity=".85" stroke-width="9"/>`;
+}
+function twist(color, w){
+  return `<path d="M12 8 C78 0 102 20 86 46 C66 78 30 56 26 90" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`;
+}
+function beans(){
+  const cx=[20,50,80], rot=[-12,8,-6];
+  let out = "";
+  for (let i=0;i<3;i++){
+    out += `<g transform="rotate(${rot[i]} ${cx[i]} 50)">
+      <ellipse cx="${cx[i]}" cy="50" rx="12" ry="16" fill="#2c1b10" stroke="var(--bone)" stroke-opacity=".45" stroke-width="1.6"/>
+      <rect x="${cx[i]-1}" y="38" width="2" height="24" rx="1" fill="var(--bone)" fill-opacity=".4"/></g>`;
+  }
+  return out;
+}
+function cherryG(){
+  return `<path d="M52 58 Q58 14 88 5" fill="none" stroke="var(--sage)" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="40" cy="67" r="22" fill="#9e1f2d"/>
+          <circle cx="40" cy="67" r="21" fill="none" stroke="var(--bone)" stroke-opacity=".3" stroke-width="1.5"/>`;
+}
+function garnishInner(kind){
+  switch(kind){
+    case "limeWheel": return wheel("#8c9970");
+    case "grapefruitWheel": return wheel("#d47e78");
+    case "orangeTwist": return twist("#cba05a", 13);
+    case "lemonTwist": return twist("#e2cf6b", 12);
+    case "coffeeBeans": return beans();
+    case "cherry": return cherryG();
+    default: return "";
+  }
+}
+
+let uid = 0;
+function drinkSVG(c){
+  const g = GLASS[c.glass] || GLASS.rocks;
+  const id = "g" + (uid++);
+  let anchor = g.anchor;
+  if (c.garnish === "coffeeBeans") anchor = [50,37];
+  if (c.garnish === "cherry") anchor = [66,44];
+  const size = GARNISH_SIZE[c.garnish] || 20;
+  const half = size/2;
+
+  let ice = "";
+  if (g.ice > 0){
+    ice += `<rect x="36.5" y="55.5" width="21" height="21" rx="2.2" transform="rotate(-11 47 66)"
+             fill="var(--bone)" fill-opacity=".15" stroke="var(--bone)" stroke-opacity=".28" stroke-width="0.9"/>`;
+  }
+  if (g.ice > 1){
+    ice += `<rect x="47" y="36" width="16" height="16" rx="2" transform="rotate(14 55 44)"
+             fill="var(--bone)" fill-opacity=".12" stroke="var(--bone)" stroke-opacity=".22" stroke-width="0.9"/>`;
+  }
+  const stem = g.stem === null ? "" :
+    `<path d="M50 ${g.stem} L50 88.5 M34.5 90 L65.5 90" fill="none" stroke="var(--bone)" stroke-opacity=".88"
+      stroke-width="1.6" stroke-linecap="round"/>`;
+  const garnish = garnishInner(c.garnish);
+  const garnishTag = garnish ? `<svg x="${anchor[0]-half}" y="${anchor[1]-half}" width="${size}" height="${size}"
+      viewBox="0 0 100 100" overflow="visible">${garnish}</svg>` : "";
+
+  return `<svg class="ill" viewBox="0 0 100 100" role="img" aria-label="${esc(c.name || "drink")} in a ${g.label} glass">
+    <defs>
+      <clipPath id="clip-${id}"><rect x="0" y="${g.fill}" width="100" height="${100-g.fill}"/></clipPath>
+      <linearGradient id="liq-${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${c.liquid}" stop-opacity=".95"/>
+        <stop offset="1" stop-color="${c.liquid}" stop-opacity=".6"/>
+      </linearGradient>
+      <radialGradient id="glow-${id}">
+        <stop offset="0" stop-color="${c.accent}" stop-opacity=".34"/>
+        <stop offset="1" stop-color="${c.accent}" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="50" cy="52" r="48" fill="url(#glow-${id})"/>
+    <path d="${g.d}" fill="url(#liq-${id})" clip-path="url(#clip-${id})"/>
+    ${ice}
+    <path d="${g.d}" fill="none" stroke="var(--bone)" stroke-opacity=".88" stroke-width="1.6" stroke-linejoin="round"/>
+    ${stem}${garnishTag}
+  </svg>`;
+}
+
+/* ---------------- state ---------------- */
+let query = "", spirit = null, filtered = [];
+const deck = document.getElementById("deck");
+const dots = document.getElementById("dots");
+const subtitle = document.getElementById("subtitle");
+const results = document.getElementById("results");
+const chipsBox = document.getElementById("chips");
+const sheet = document.getElementById("sheet");
+const formSheet = document.getElementById("formSheet");
+const scrim = document.getElementById("scrim");
+
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function applyFilter(){
+  const q = query.trim().toLowerCase();
+  filtered = allDrinks().filter(c => {
+    const okSpirit = !spirit || c.spirit === spirit;
+    const okQuery = !q || c.name.toLowerCase().includes(q) ||
+                    c.ingredients.some(i => i.toLowerCase().includes(q));
+    return okSpirit && okQuery;
+  });
+}
+
+function cardHTML(c){
+  const ings = c.ingredients.map(i => `<li><span class="dot"></span>${esc(i)}</li>`).join("");
+  const isMine = c.id.charAt(0) === "m";
+  const g = GLASS[c.glass] || GLASS.rocks;
+  return `<div class="slide">
+    <article class="card" style="--accent:${c.accent}; --card-glow:${c.accent}29;">
+      <div class="card-top">
+        <span class="eyebrow" style="color:${c.accent}">${esc(c.spirit)}</span>
+        <span class="eyebrow">${esc(c.build)}</span>
+      </div>
+      ${drinkSVG(c)}
+      <h2 class="name">${esc(c.name)}</h2>
+      ${c.tagline ? `<p class="tagline">${esc(c.tagline)}</p>` : ""}
+      <div class="rule"></div>
+      <ul class="ing">${ings}</ul>
+      ${c.method ? `<div class="rule"></div><p class="eyebrow">Method</p><p class="method">${esc(c.method)}</p>` : ""}
+      <div class="card-foot">
+        <span class="eyebrow">Serve in a ${g.label} glass</span>
+        ${isMine ? `<button class="edit" data-edit="${c.id}">Edit</button>` : ""}
+      </div>
+    </article>
+  </div>`;
+}
+
+function renderDeck(keepIndex){
+  const prev = keepIndex == null ? 0 : keepIndex;
+  const old = document.getElementById("emptyState");
+  if (old) old.remove();
+
+  if (!filtered.length){
+    deck.style.display = "none";
+    dots.innerHTML = "";
+    const e = document.createElement("div");
+    e.className = "empty"; e.id = "emptyState";
+    e.innerHTML = `<h2>No cards match</h2><p>Clear the filter to see the full shelf.</p>
+                   <button class="btn-brass" id="clearAll">Clear filters</button>`;
+    deck.parentNode.insertBefore(e, dots);
+    document.getElementById("clearAll").addEventListener("click", () => {
+      query = ""; spirit = null;
+      document.getElementById("q").value = "";
+      renderAll();
+    });
+  } else {
+    deck.style.display = "flex";
+    deck.innerHTML = filtered.map(cardHTML).join("");
+    dots.innerHTML = filtered.map(() => "<i></i>").join("");
+    const idx = Math.min(prev, filtered.length - 1);
+    deck.scrollLeft = idx * deck.clientWidth;
+    setActive(idx);
+  }
+  const n = filtered.length;
+  subtitle.textContent = (spirit ? spirit + " \u00b7 " : "") + n + (n === 1 ? " card" : " cards");
+}
+
+function setActive(i){
+  [...dots.children].forEach((el, n) => el.classList.toggle("on", n === i));
+}
+
+let ticking = false;
+deck.addEventListener("scroll", () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    setActive(Math.round(deck.scrollLeft / (deck.clientWidth || 1)));
+    ticking = false;
+  });
+}, {passive:true});
+
+deck.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-edit]");
+  if (!btn) return;
+  const c = mine.find(x => x.id === btn.dataset.edit);
+  if (c) openForm(c);
+});
+
+function renderChips(){
+  const present = [];
+  allDrinks().forEach(c => { if (!present.includes(c.spirit)) present.push(c.spirit); });
+  const opts = [{label:"All", val:""}].concat(present.map(s => ({label:s, val:s})));
+  chipsBox.innerHTML = opts.map(o =>
+    `<button class="chip ${(spirit||"") === o.val ? "on" : ""}" data-v="${esc(o.val)}">${esc(o.label)}</button>`
+  ).join("");
+  [...chipsBox.children].forEach(btn => {
+    btn.addEventListener("click", () => {
+      const v = btn.dataset.v || null;
+      spirit = (spirit === v) ? null : v;
+      renderAll();
+    });
+  });
+}
+
+function backupHTML(){
+  return `<div class="backup">
+    <p>Your recipes live on this phone only. Export a copy before you clear Safari data or move to a new phone.</p>
+    <button class="btn-ghost" id="exportBtn">Export my recipes</button>
+    <button class="btn-ghost" id="importBtn">Import a backup</button>
+    <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+  </div>`;
+}
+
+function renderResults(){
+  const list = filtered.length
+    ? filtered.map((c, i) =>
+        `<button class="row" data-i="${i}">
+           ${drinkSVG(c)}
+           <span>
+             <span class="row-name">${esc(c.name)}</span>
+             <span class="row-spirit" style="color:${c.accent}">${esc(c.spirit)}${c.id.charAt(0)==="m" ? ' <span class="mine">&#9679; yours</span>' : ""}</span>
+           </span>
+           <span class="arrow">&#8599;</span>
+         </button>`).join("")
+    : `<div class="no-results"><strong>Nothing on the shelf matches.</strong>Clear the filter or try another name.</div>`;
+
+  results.innerHTML = list + backupHTML();
+
+  results.querySelectorAll(".row").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const i = parseInt(btn.dataset.i, 10);
+      closeSheets();
+      setTimeout(() => deck.scrollTo({ left: i * deck.clientWidth, behavior: "smooth" }), 180);
+    });
+  });
+  document.getElementById("exportBtn").addEventListener("click", exportMine);
+  document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
+  document.getElementById("importFile").addEventListener("change", importMine);
+}
+
+function renderAll(keepIndex){
+  applyFilter();
+  renderDeck(keepIndex);
+  renderChips();
+  renderResults();
+}
+
+/* ---------------- sheets ---------------- */
+function openSheet(){ sheet.classList.add("on"); scrim.classList.add("on"); }
+function closeSheets(){
+  sheet.classList.remove("on");
+  formSheet.classList.remove("on");
+  scrim.classList.remove("on");
+  document.activeElement && document.activeElement.blur();
+}
+document.getElementById("openSheet").addEventListener("click", openSheet);
+document.getElementById("closeSheet").addEventListener("click", closeSheets);
+document.getElementById("closeForm").addEventListener("click", closeSheets);
+scrim.addEventListener("click", closeSheets);
+document.getElementById("q").addEventListener("input", (e) => { query = e.target.value; renderAll(); });
+
+/* ---------------- form ---------------- */
+let editingId = null;
+let draft = { glass:"coupe", garnish:"limeWheel", color:0 };
+
+const fName = document.getElementById("fName");
+const fTag = document.getElementById("fTag");
+const fSpirit = document.getElementById("fSpirit");
+const fBuild = document.getElementById("fBuild");
+const fIng = document.getElementById("fIng");
+const fMethod = document.getElementById("fMethod");
+const fErr = document.getElementById("fErr");
+const preview = document.getElementById("preview");
+
+fSpirit.innerHTML = SPIRIT_OPTIONS.map(s => `<option>${s}</option>`).join("");
+fBuild.innerHTML = BUILD_OPTIONS.map(s => `<option>${s}</option>`).join("");
+
+function renderPickers(){
+  document.getElementById("fGlass").innerHTML = Object.keys(GLASS).map(k => {
+    const demo = { name:GLASS[k].label, glass:k, garnish:"none",
+                   liquid:COLORS[draft.color].liquid, accent:COLORS[draft.color].accent };
+    return `<button class="gbtn ${draft.glass === k ? "on" : ""}" data-g="${k}" aria-label="${GLASS[k].label}">${drinkSVG(demo)}</button>`;
+  }).join("");
+  document.querySelectorAll("[data-g]").forEach(b =>
+    b.addEventListener("click", () => { draft.glass = b.dataset.g; renderPickers(); }));
+
+  document.getElementById("fGarnish").innerHTML = GARNISH_OPTIONS.map(o =>
+    `<button class="chip ${draft.garnish === o.v ? "on" : ""}" data-gar="${o.v}">${o.label}</button>`).join("");
+  document.querySelectorAll("[data-gar]").forEach(b =>
+    b.addEventListener("click", () => { draft.garnish = b.dataset.gar; renderPickers(); }));
+
+  document.getElementById("fColor").innerHTML = COLORS.map((c, i) =>
+    `<button class="sw ${draft.color === i ? "on" : ""}" data-c="${i}" aria-label="${c.name}"
+      style="background:linear-gradient(140deg, ${c.liquid}, ${c.accent})"></button>`).join("");
+  document.querySelectorAll("[data-c]").forEach(b =>
+    b.addEventListener("click", () => { draft.color = parseInt(b.dataset.c,10); renderPickers(); }));
+
+  preview.innerHTML = drinkSVG({
+    name: fName.value || "Preview", glass: draft.glass, garnish: draft.garnish,
+    liquid: COLORS[draft.color].liquid, accent: COLORS[draft.color].accent
+  });
+}
+
+function openForm(c){
+  editingId = c ? c.id : null;
+  document.getElementById("formTitle").textContent = c ? "Edit recipe" : "New recipe";
+  document.getElementById("deleteRecipe").style.display = c ? "block" : "none";
+  fErr.textContent = "";
+
+  fName.value = c ? c.name : "";
+  fTag.value = c ? (c.tagline || "") : "";
+  fSpirit.value = c && SPIRIT_OPTIONS.includes(c.spirit) ? c.spirit : "Gin";
+  fBuild.value = c && BUILD_OPTIONS.includes(c.build) ? c.build : "Shaken";
+  fIng.value = c ? c.ingredients.join("\n") : "";
+  fMethod.value = c ? (c.method || "") : "";
+  draft.glass = c ? c.glass : "coupe";
+  draft.garnish = c ? c.garnish : "limeWheel";
+  const ci = c ? COLORS.findIndex(x => x.liquid === c.liquid) : 0;
+  draft.color = ci < 0 ? 0 : ci;
+
+  renderPickers();
+  sheet.classList.remove("on");
+  formSheet.classList.add("on");
+  scrim.classList.add("on");
+  document.querySelector(".form-body").scrollTop = 0;
+}
+document.getElementById("openForm").addEventListener("click", () => openForm(null));
+fName.addEventListener("input", renderPickers);
+
+document.getElementById("saveRecipe").addEventListener("click", () => {
+  const name = fName.value.trim();
+  const ings = fIng.value.split("\n").map(s => s.trim()).filter(Boolean);
+  if (!name){ fErr.textContent = "Give it a name first."; return; }
+  if (!ings.length){ fErr.textContent = "Add at least one ingredient."; return; }
+
+  const rec = {
+    id: editingId || ("m" + Date.now()),
+    name, tagline: fTag.value.trim(),
+    spirit: fSpirit.value, build: fBuild.value,
+    ingredients: ings, method: fMethod.value.trim(),
+    glass: draft.glass, garnish: draft.garnish,
+    liquid: COLORS[draft.color].liquid, accent: COLORS[draft.color].accent
+  };
+
+  if (editingId){
+    const i = mine.findIndex(x => x.id === editingId);
+    if (i > -1) mine[i] = rec;
+  } else {
+    mine.push(rec);
+  }
+  if (!saveMine()){ fErr.textContent = "This phone would not let the app save. Check that Safari private browsing is off."; return; }
+
+  query = ""; spirit = null;
+  document.getElementById("q").value = "";
+  closeSheets();
+  applyFilter();
+  const idx = filtered.findIndex(x => x.id === rec.id);
+  renderAll(idx < 0 ? 0 : idx);
+});
+
+document.getElementById("deleteRecipe").addEventListener("click", () => {
+  if (!editingId) return;
+  if (!confirm("Delete this recipe? This cannot be undone.")) return;
+  mine = mine.filter(x => x.id !== editingId);
+  saveMine();
+  closeSheets();
+  renderAll(0);
+});
+
+/* ---------------- backup ---------------- */
+function exportMine(){
+  if (!mine.length){ alert("You have not added any recipes yet."); return; }
+  const blob = new Blob([JSON.stringify(mine, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "sip-recipes.json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function importMine(e){
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!Array.isArray(data)) throw new Error("bad");
+      let added = 0;
+      data.forEach(r => {
+        if (!r || !r.name || !Array.isArray(r.ingredients)) return;
+        r.id = r.id && String(r.id).charAt(0) === "m" ? r.id : ("m" + Date.now() + Math.floor(Math.random()*999));
+        if (mine.some(x => x.id === r.id)) return;
+        mine.push(r);
+        added++;
+      });
+      saveMine();
+      renderAll(0);
+      alert(added + (added === 1 ? " recipe added." : " recipes added."));
+    } catch(err){
+      alert("That file could not be read. It should be a sip-recipes.json export.");
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+/* keep the page itself from rubber banding, but let real scrollers scroll */
+document.addEventListener("touchmove", (e) => {
+  if (!e.target.closest(".deck, .card, .results, .chips, .search, .sheet")) e.preventDefault();
+}, {passive:false});
+
+window.addEventListener("resize", () => {
+  const i = Math.round(deck.scrollLeft / (deck.clientWidth || 1));
+  requestAnimationFrame(() => { deck.scrollLeft = i * deck.clientWidth; });
+});
+
+loadMine();
+renderAll(0);
+</script>
+</body>
+</html>
